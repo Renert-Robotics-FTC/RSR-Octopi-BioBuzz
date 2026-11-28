@@ -33,8 +33,8 @@ public class Transfer {
 
         }
         else if (transferFlag==true) {
-            transferMotor.setPower(0.88);
-            tMot.setPower(0.88);
+            transferMotor.setPower(1);
+            tMot.setPower(1);
         }else {
             transferMotor.setPower(0);
             tMot.setPower(0);
