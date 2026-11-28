@@ -30,7 +30,7 @@ public class Odometry {
         return ypos;
     }
     public double getHeading(){
-        double heading = odometry.getHeading(AngleUnit.DEGREES);
+        double heading = -odometry.getHeading(AngleUnit.DEGREES);
         return heading;
     }
 

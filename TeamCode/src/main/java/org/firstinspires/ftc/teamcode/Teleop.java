@@ -57,10 +57,10 @@ public class Teleop extends LinearOpMode{
 
             Timer.updateTimes();
             turret.updateTurret();
-            shooter.setShooterFlag(gamepad1.right_trigger_pressed);
-            intake.setIntakeFlag(gamepad1.left_trigger_pressed || shooter.getShooterFlag());
-            intake.setReverse(gamepad1.x);
-            intake.setUnjam(gamepad1.b || sensor.getIsFull());
+            shooter.setShooterFlag(gamepad1.b || gamepad1.right_trigger_pressed || gamepad1.x);
+            //intake.setIntakeFlag(gamepad1.left_trigger_pressed || shooter.getShooterFlag());
+            //intake.setReverse(gamepad1.x);
+            //intake.setUnjam(gamepad1.y || sensor.getIsFull());
             if (sensor.getIsFilled()){
                 gamepad1.rumble(250);
             }
@@ -68,12 +68,12 @@ public class Teleop extends LinearOpMode{
             //intake.updatePower();
             //intake.setFlintakePos(gamepad1.right_bumper, gamepad1.left_bumper);
             shooter.updatePower(Timer.getdTime());
-            transfer.updatePower(shooter.getShooterFlag() || intake.getIntakeFlag(), gamepad1.x);
+            transfer.updatePower(gamepad1.right_trigger_pressed || gamepad1.left_trigger_pressed, gamepad1.x);
 
 
 
 
-            double error=1421-shooter.getShooterVelocity();
+            double error=1500-shooter.getShooterVelocity2();
             telemetry.addData("xpos", odometry.getxPos());
             telemetry.addData("ypos", odometry.getyPos());
             telemetry.addData("heading", odometry.getHeading());

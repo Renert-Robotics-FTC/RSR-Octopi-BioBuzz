@@ -30,10 +30,11 @@ public class Transfer {
         if(isReversed==true){
             transferMotor.setPower(-1);
             tMot.setPower(-1);
+
         }
         else if (transferFlag==true) {
-            transferMotor.setPower(1);
-            tMot.setPower(1);
+            transferMotor.setPower(0.88);
+            tMot.setPower(0.88);
         }else {
             transferMotor.setPower(0);
             tMot.setPower(0);

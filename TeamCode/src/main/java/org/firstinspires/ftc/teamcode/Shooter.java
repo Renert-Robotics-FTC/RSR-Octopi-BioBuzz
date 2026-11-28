@@ -94,6 +94,9 @@ public class Shooter {
             //shooterMotor.setPower(Range.clip(Constants.ShooterConstants.MAX_EXIT_SPEED*distance*Math.sqrt(9.81/(2*Math.cos(Constants.ShooterConstants.SHOOTER_ANGLE)*(distance*Math.sin(Constants.ShooterConstants.SHOOTER_ANGLE)-1.2*Math.cos(Constants.ShooterConstants.SHOOTER_ANGLE)))), 0, 1));
             //servoBlocker.setDirection(Servo.Direction.REVERSE);
             servoBlocker.setPosition(0.85);
+            /*shooterMotor2.setPower(-1);
+            shooterMotor.setPower(-1);
+            return;*/
         }
         else {
             //servoBlocker.setDirection(Servo.Direction.FORWARD);
@@ -101,10 +104,16 @@ public class Shooter {
         }
         //shooterMotor.setPower(shooterMotor.getVelocity() < velocity ? 1:0);
         //vel=-calcShooterPID(dTime);
-        targetv=1471;
-        if (shooterMotor2.getVelocity()<=1471) {
+
+        targetv=1425;
+        double db=0;
+        double error=targetv-shooterMotor2.getVelocity();
+        double velo=(error-lastError)/Timer.getdTime();
+        double ev=shooterMotor.getVelocity()+velo*Constants.ShooterConstants.KD;
+
+        if (error>db) {
             vel = -1;
-        }else{vel=0;}
+        }else if (error<-db){vel=-0.3;}
 
         shooterMotor.setPower(vel);//vel*Constants.ShooterConstants.LEFT_MOTOR_RATIO);
         shooterMotor2.setPower(vel);//vel*Constants.ShooterConstants.RIGHT_MOTOR_RATIO);
