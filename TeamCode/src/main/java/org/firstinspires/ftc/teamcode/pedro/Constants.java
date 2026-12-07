@@ -85,8 +85,8 @@ public class Constants {
             .rightRearMotorName("BR")
             // This is Nicholas's configuration. its horrible.
             .leftFrontMotorDirection(DcMotorSimple.Direction.REVERSE)
-            .leftRearMotorDirection(DcMotorSimple.Direction.REVERSE)
-            .rightFrontMotorDirection(DcMotorSimple.Direction.FORWARD)
+            .leftRearMotorDirection(DcMotorSimple.Direction.FORWARD)
+            .rightFrontMotorDirection(DcMotorSimple.Direction.REVERSE)
             .rightRearMotorDirection(DcMotorSimple.Direction.FORWARD)
             .xVelocity(52.71)
             .yVelocity(78.38);
@@ -94,11 +94,11 @@ public class Constants {
     /* ------------------ LOCALIZER CONSTANTS ------------------ */
 
     public static PinpointConstants localizerConstants = new PinpointConstants()
-            .forwardPodY(-47.5)
-            .strafePodX(-107.5)
+            .forwardPodY(-8.8)
+            .strafePodX(0)
             // Inverted forward encoder direction so forward motion increases Y positively
             .forwardEncoderDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
-            .strafeEncoderDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD);
+            .strafeEncoderDirection(GoBildaPinpointDriver.EncoderDirection.REVERSED);
 
     /* ------------------ PATH CONSTRAINTS ------------------ */
 

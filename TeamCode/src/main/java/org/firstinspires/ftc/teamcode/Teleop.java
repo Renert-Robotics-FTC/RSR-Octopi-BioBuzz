@@ -16,37 +16,28 @@ public class Teleop extends LinearOpMode{
 
         DriveSubsystem driveSubsystem = new DriveSubsystem(hardwareMap, odometry);
 
-        Shooter shooter=new Shooter(hardwareMap);
+        Turret turret=new Turret(hardwareMap, odometry);
+        Shooter shooter=new Shooter(hardwareMap, odometry);
         Intake intake =new Intake(hardwareMap);
         Transfer transfer=new Transfer(hardwareMap);
-
-        double time;
-        double lastTime=0;
+        BeamBreakSensor sensor=new BeamBreakSensor(hardwareMap);
 
         double lastError=0;
 
-        ElapsedTime timer = new ElapsedTime();
-        timer.reset();
 
         telemetry.addLine("Ready!");
         telemetry.update();
 
         waitForStart();
 
+        Timer.resetTimer();
+
         while (opModeIsActive()) {
             odometry.updateOdometry();
-            double strafe = Math.pow(gamepad1.left_stick_y, 3);
-            double forward = -Math.pow(gamepad1.left_stick_x, 3);
-            double turn = Math.pow(gamepad1.right_stick_x, 3);
+            double strafe = -gamepad1.left_stick_y;
+            double forward = -gamepad1.left_stick_x;
+            double turn = gamepad1.right_stick_x;
             double heading;
-
-            if (gamepad1.b){
-                heading= (odometry.getHeading()>90)? odometry.getHeading()-360 : odometry.getHeading();
-                turn = (-90-heading)/180*Constants.DriveConstants.HDP;
-            }else if (gamepad1.x){
-                heading= (odometry.getHeading()<-90)? odometry.getHeading()+360 : odometry.getHeading();
-                turn = (90-odometry.getHeading())/180*Constants.DriveConstants.HDP;
-            }
 
             driveSubsystem.drive(forward, strafe, turn);
 
@@ -64,33 +55,42 @@ public class Teleop extends LinearOpMode{
                 }
             }*/
 
-            shooter.setShooterFlag(gamepad1.right_trigger_pressed);
-            intake.setIntakeFlag(gamepad1.left_trigger_pressed || shooter.getShooterFlag());
-            intake.setReverse(gamepad1.y);
-            intake.setUnjam(gamepad1.a);
-            intake.setFlintakePos(gamepad1.right_bumper, gamepad1.left_bumper);
+            Timer.updateTimes();
+            turret.updateTurret();
+            shooter.setShooterFlag(gamepad1.b || gamepad1.right_trigger_pressed || gamepad1.x);
+            //intake.setIntakeFlag(gamepad1.left_trigger_pressed || shooter.getShooterFlag());
+            //intake.setReverse(gamepad1.x);
+            //intake.setUnjam(gamepad1.y || sensor.getIsFull());
+            if (sensor.getIsFilled()){
+                gamepad1.rumble(250);
+            }
+
+            //intake.updatePower();
+            //intake.setFlintakePos(gamepad1.right_bumper, gamepad1.left_bumper);
+            shooter.updatePower(Timer.getdTime());
+            transfer.updatePower(gamepad1.right_trigger_pressed || gamepad1.left_trigger_pressed, gamepad1.x);
 
 
-            shooter.updatePower();
-            transfer.updatePower(shooter.getShooterFlag() || intake.getIntakeFlag(), gamepad1.y);
-            intake.updatePower();
 
-            time=timer.milliseconds();
-            shooter.dTime= time-lastTime;
-            lastTime=time;
 
-            double error=1421-shooter.getShooterVelocity();
+            double error=1500-shooter.getShooterVelocity2();
             telemetry.addData("xpos", odometry.getxPos());
             telemetry.addData("ypos", odometry.getyPos());
             telemetry.addData("heading", odometry.getHeading());
             telemetry.addData("power", shooter.getPower());
-            telemetry.addData("velocity", shooter.getShooterVelocity());
+            telemetry.addData("power2", shooter.getPower2());
+            telemetry.addData("shooter velocity1", shooter.getShooterVelocity());
+            telemetry.addData("svel 2 ", shooter.getShooterVelocity2());
+            //telemetry.addData("velocity", Shooter.velocity);
             telemetry.addData("shooterflag", shooter.getShooterFlag());
             telemetry.addData("error", error);
             telemetry.addData("p",error*Constants.ShooterConstants.KP);
             telemetry.addData("lastError", lastError);
-            telemetry.addData("dTime", shooter.dTime);
-            telemetry.addData("d", (error-lastError)/shooter.dTime*Constants.ShooterConstants.KD);
+            telemetry.addData("dTime", Timer.getdTime());
+            telemetry.addData("d", (error-lastError)/Timer.getdTime()*Constants.ShooterConstants.KD);
+            for (int i=1; i<=3; i++){
+                telemetry.addData("sensor"+i, sensor.getState(i));
+            }
             telemetry.update();
 
             lastError=error;

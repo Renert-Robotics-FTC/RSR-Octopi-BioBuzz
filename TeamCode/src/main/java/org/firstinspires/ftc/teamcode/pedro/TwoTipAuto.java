@@ -14,34 +14,36 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.Intake;
 import org.firstinspires.ftc.teamcode.Shooter;
 import org.firstinspires.ftc.teamcode.Transfer;
+import org.firstinspires.ftc.teamcode.Odometry;
+import org.firstinspires.ftc.teamcode.Turret;
 
-@Autonomous(name = "One tip auto", group = "Pedropathing")
-public class OneTipAuto extends OpMode {
+@Autonomous(name = "Two tip auto", group = "Pedropathing")
+public class TwoTipAuto extends OpMode {
 
     private Shooter shooter;
     private Intake intake;
     private Transfer transfer;
+    private double lastTime = 0;
+    private Odometry odometry;
+    private Turret turret;
 
     private Follower follower;
     private Timer pathTimer;
-    private double lastTime = 0;
     private int pathState = 0;
     private ElapsedTime shooterTimer;
 
-    private final Pose startPose = new Pose(56, 8, Math.toRadians(90));
-    private final Pose point1 = new Pose(-31, 9, Math.toRadians(180));
-    private final Pose point2 = new Pose(-7, 7, Math.toRadians(180));
-    private final Pose point3 = new Pose(-28, 80, Math.toRadians(270));
-    private final Pose point4 = new Pose(-60, 134, Math.toRadians(270));
-    private final Pose point5 = new Pose(-47.5, 110, Math.toRadians(90));
+    private final Pose startPose = new Pose(56, 7, Math.toRadians(90));
+    private final Pose point1 = new Pose(31, 10, Math.toRadians(0));
+    private final Pose point2 = new Pose(7, 7, Math.toRadians(0));
 
-    //changed up to here radians
-
-    private final Pose point6 = new Pose(-47.5, 130, Math.toRadians(90));
-    private final Pose point7 = new Pose(-47, 110, Math.toRadians(270));
-    private final Pose point8 = new Pose(-60, 134, Math.toRadians(270));
-    private final Pose point9 = new Pose(-12, 60, Math.toRadians(0));
-    private final Pose point10 = new Pose(-12, 95, Math.toRadians(0));
+    private final Pose point3 = new Pose(28, 80, Math.toRadians(270));
+    private final Pose point4 = new Pose(60, 134, Math.toRadians(270));
+    private final Pose point5 = new Pose(47.5, 110, Math.toRadians(90));
+    private final Pose point6 = new Pose(47.5, 130, Math.toRadians(90));
+    private final Pose point7 = new Pose(47, 110, Math.toRadians(270));
+    private final Pose point8 = new Pose(60, 134, Math.toRadians(270));
+    private final Pose point9 = new Pose(12, 60, Math.toRadians(0));
+    private final Pose point10 = new Pose(12, 95, Math.toRadians(0));
 
     private PathChain path1;
     private PathChain path2;
@@ -68,7 +70,7 @@ public class OneTipAuto extends OpMode {
 
         path2 = follower.pathBuilder()
                 .addPath(new BezierLine(point1, point2))
-                .setConstantHeadingInterpolation(point2.getHeading())
+                .setConstantHeadingInterpolation(Math.toRadians(0))
                 .build();
 
         path3 = follower.pathBuilder()
@@ -120,15 +122,17 @@ public class OneTipAuto extends OpMode {
     public void init() {
         follower = Constants.createFollower(hardwareMap);
 
-        shooter = new Shooter(hardwareMap);
+        // Initialize odometry and turret.
+        odometry = new Odometry();
+        odometry.initializeOdometry(hardwareMap);
+        turret = new Turret(hardwareMap, odometry);
+
+        shooter = new Shooter(hardwareMap, odometry);
         intake = new Intake(hardwareMap);
         transfer = new Transfer(hardwareMap);
 
-// Start with all mechanisms off.
         shooter.setShooterFlag(false);
         intake.setIntakeFlag(false);
-
-        intake.setFlintakePos(false, false);
 
         pathTimer = new Timer();
         shooterTimer = new ElapsedTime();
@@ -136,6 +140,7 @@ public class OneTipAuto extends OpMode {
         follower.setStartingPose(startPose);
         buildPaths();
 
+        telemetry.addLine("TwoTipAuto initialized");
         telemetry.update();
     }
 
@@ -153,14 +158,13 @@ public class OneTipAuto extends OpMode {
     @Override
     public void loop() {
 
-        // Calculate time between shooter PID updates.
+        // Calculate time between shooter updates in milliseconds.
         double currentTime = shooterTimer.milliseconds();
-        Shooter.dTime = currentTime - lastTime;
+        double dTime = currentTime - lastTime;
         lastTime = currentTime;
 
-        // Update all three mechanisms.
-        shooter.updatePower();
-
+        // Update mechanisms.
+        shooter.updatePower(dTime);
         intake.updatePower();
 
         transfer.updatePower(
@@ -168,7 +172,9 @@ public class OneTipAuto extends OpMode {
                 false
         );
 
-        // Update PedroPathing and autonomous state machine.
+        odometry.updateOdometry();
+        turret.updateTurret();
+
         follower.update();
         autonomousPathUpdate();
 
@@ -178,17 +184,20 @@ public class OneTipAuto extends OpMode {
         telemetry.addData("Shooter Power", shooter.getPower());
         telemetry.addData("Shooter Flag", shooter.getShooterFlag());
         telemetry.addData("Intake Flag", intake.getIntakeFlag());
-        telemetry.addData("X", follower.getPose().getX());
-        telemetry.addData("Y", follower.getPose().getY());
+
+        telemetry.addData("Odometry X", odometry.getxPos());
+        telemetry.addData("Odometry Y", odometry.getyPos());
+        telemetry.addData("Odometry Heading", odometry.getHeading());
+
+        telemetry.addData("Follower X", follower.getPose().getX());
+        telemetry.addData("Follower Y", follower.getPose().getY());
         telemetry.addData(
-                "Heading (degrees)",
+                "Follower Heading (degrees)",
                 Math.toDegrees(follower.getPose().getHeading())
         );
 
         telemetry.update();
     }
-
-
 
     private void autonomousPathUpdate() {
         switch (pathState) {
@@ -234,6 +243,8 @@ public class OneTipAuto extends OpMode {
 
             case 5:
                 if (!follower.isBusy()) {
+                    intake.setIntakeFlag(false);
+
                     follower.followPath(path5, true);
                     setPathState(6);
                 }
@@ -242,7 +253,6 @@ public class OneTipAuto extends OpMode {
             case 6:
                 if (!follower.isBusy()) {
                     intake.setIntakeFlag(true);
-                    intake.setFlintakePos(true, false);
 
                     follower.followPath(path6, true);
                     setPathState(7);
@@ -259,7 +269,6 @@ public class OneTipAuto extends OpMode {
             case 8:
                 if (!follower.isBusy()) {
                     intake.setIntakeFlag(false);
-                    intake.setFlintakePos(false, false);
 
                     follower.followPath(path8, true);
                     setPathState(9);
