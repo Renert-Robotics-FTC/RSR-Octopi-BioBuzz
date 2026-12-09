@@ -13,8 +13,8 @@ public class Turret {
 
     public Turret(HardwareMap hardwareMap, Odometry odometry) {
         this.odometry=odometry;
-        //turret1 = hardwareMap.get(Servo.class, "turret1");
-        //turret2 = hardwareMap.get(Servo.class, "turret2");
+        turret1 = hardwareMap.get(Servo.class, "turret1");
+        turret2 = hardwareMap.get(Servo.class, "turret2");
     }
 
     public double calcTargetX(){
@@ -42,7 +42,7 @@ public class Turret {
 
     public void updateTurret(){
         hivex=1;
-        //turret1.setPosition(turDir2servPos(calcTargetHeading(calcTargetX(), calcTargetY())));
-        //turret2.setPosition(turDir2servPos(calcTargetHeading(calcTargetX(), calcTargetY())));
+        turret1.setPosition(turDir2servPos(calcTargetHeading(calcTargetX(), calcTargetY())));
+        turret2.setPosition(turDir2servPos(calcTargetHeading(calcTargetX(), calcTargetY())));
     }
 }

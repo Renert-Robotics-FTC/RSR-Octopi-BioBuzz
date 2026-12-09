@@ -105,7 +105,7 @@ public class Shooter {
         //shooterMotor.setPower(shooterMotor.getVelocity() < velocity ? 1:0);
         //vel=-calcShooterPID(dTime);
 
-        targetv=1425;
+        targetv=1440;
         double db=0;
         double error=targetv-shooterMotor2.getVelocity();
         double velo=(error-lastError)/Timer.getdTime();
