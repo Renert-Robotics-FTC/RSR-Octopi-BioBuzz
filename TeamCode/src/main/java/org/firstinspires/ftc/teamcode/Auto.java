@@ -21,7 +21,7 @@ public class Auto extends LinearOpMode{
 
         Turret turret = new Turret(hardwareMap, odometry);
         Shooter shooter=new Shooter(hardwareMap, odometry);
-        Intake intake =new Intake(hardwareMap);
+        //Intake intake =new Intake(hardwareMap);
         Transfer transfer=new Transfer(hardwareMap);
 
         double time = 0;
@@ -46,23 +46,23 @@ public class Auto extends LinearOpMode{
 
             double error=1421-shooter.getShooterVelocity();
             shooter.updatePower(dTime);
-            transfer.updatePower(shooter.getShooterFlag() || intake.getIntakeFlag(), gamepad1.x);
-            intake.updatePower();
+            //intake.updatePower();
+            shooter.setShooterFlag(true);
             if (time > 9000) {
-                shooter.setShooterFlag(TRUE);
-                intake.setIntakeFlag(TRUE);
+                transfer.updatePower(true, false);
+                shooter.setShooterFlag(true);
             }
             if (time > 11000) {
-                driveSubsystem.drive(1, -0.7, 0);
+                driveSubsystem.drive(1, 0.7, 0);
             }
             if (time > 14000) {
-                driveSubsystem.drive(0, -1, 0);
+                driveSubsystem.drive(0, 1, 0);
             }
-            if (time > 15000){
+            if (time > 14300){
                 driveSubsystem.drive(-1, 0, 0);
-            if (time > 15250){
+            if (time > 14440){
                 driveSubsystem.stop();
-                shooter.setShooterFlag(FALSE);
+                shooter.setShooterFlag(false);
             }
             }
 

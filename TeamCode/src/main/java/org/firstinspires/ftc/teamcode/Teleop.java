@@ -74,6 +74,9 @@ public class Teleop extends LinearOpMode{
 
 
             double error=1500-shooter.getShooterVelocity2();
+            telemetry.addData("servoPos", turret.turDir2servPos(turret.calcTargetHeading(turret.calcTargetX(), turret.calcTargetY())));
+      
+
             telemetry.addData("xpos", odometry.getxPos());
             telemetry.addData("ypos", odometry.getyPos());
             telemetry.addData("heading", odometry.getHeading());
