@@ -34,6 +34,11 @@ public class Odometry {
         return heading;
     }
 
+    public double getHeadingRad(){
+        double heading = -odometry.getHeading(AngleUnit.RADIANS);
+        return heading;
+    }
+
     public void zeroOdo(){//bottom left corner with robot facing forward
         odometry.resetPosAndIMU();
     }
