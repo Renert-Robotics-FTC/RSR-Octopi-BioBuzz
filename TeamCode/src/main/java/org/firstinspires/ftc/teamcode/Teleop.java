@@ -61,13 +61,13 @@ public class Teleop extends LinearOpMode{
             //intake.setIntakeFlag(gamepad1.left_trigger_pressed || shooter.getShooterFlag());
             //intake.setReverse(gamepad1.x);
             //intake.setUnjam(gamepad1.y || sensor.getIsFull());
-            if (sensor.getIsFilled()){
+            /*if (sensor.getIsFilled()){
                 gamepad1.rumble(250);
-            }
+            }*/
 
             //intake.updatePower();
             //intake.setFlintakePos(gamepad1.right_bumper, gamepad1.left_bumper);
-            shooter.updatePower(Timer.getdTime());
+            //shooter.updatePower(Timer.getdTime());
             transfer.updatePower(gamepad1.right_trigger_pressed || gamepad1.left_trigger_pressed, gamepad1.x);
 
 
@@ -76,10 +76,13 @@ public class Teleop extends LinearOpMode{
             double error=1500-shooter.getShooterVelocity2();
             telemetry.addData("servoPos", turret.turDir2servPos(turret.calcTargetHeading(turret.calcTargetX(), turret.calcTargetY())));
       
-
+            telemetry.addData("tangle", turret.getTurretAngle());
             telemetry.addData("xpos", odometry.getxPos());
             telemetry.addData("ypos", odometry.getyPos());
             telemetry.addData("heading", odometry.getHeading());
+            telemetry.addData("radheading", odometry.getHeadingRad());
+            telemetry.addData("turretpos", turret.turDir2servPos(turret.calcTargetHeading(turret.calcTargetX(), turret.calcTargetY())));
+            telemetry.addData("tan", Math.atan2(Constants.TurretConstants.HIVEY-odometry.getyPos(), Constants.TurretConstants.HIVELX-odometry.getxPos()));
             telemetry.addData("power", shooter.getPower());
             telemetry.addData("power2", shooter.getPower2());
             telemetry.addData("shooter velocity1", shooter.getShooterVelocity());
