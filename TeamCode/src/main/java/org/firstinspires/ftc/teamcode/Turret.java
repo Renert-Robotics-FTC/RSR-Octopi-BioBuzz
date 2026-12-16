@@ -41,15 +41,15 @@ public class Turret {
     }
 
     public void updateTurret(){
-        /*hivex=1;
-        turret1.setPosition(turDir2servPos(calcTargetHeading(calcTargetX(), calcTargetY())));
-        turret2.setPosition(turDir2servPos(calcTargetHeading(calcTargetX(), calcTargetY())));*/
+        double vel=turDir2servPos(calcTargetHeading(calcTargetX(), calcTargetY()));
+        turret1.setPosition(vel);
+        turret2.setPosition(vel);
         /*switch (axyb){
             case 'a':
                 turret1.setPosition();
         }*/
-        turret1.setPosition(0);
-        turret2.setPosition(0);
+        //turret1.setPosition(0);
+        //turret2.setPosition(0);
     }
     public double getTurretAngle(){
         return turret2.getPosition();
