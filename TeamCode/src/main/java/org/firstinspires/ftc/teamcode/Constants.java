@@ -33,6 +33,7 @@ public class Constants {
         public static final double MODULAR_ARITHEMETIC=1.000000000000000000000000000001;
         public static final double HIVELXPOS=1334.14;
         public static final double HIVERXPOS=2323.46;
+        public static final double HIVEXFLIP=1828.8;
         public static final int TARGHEADOFFSET=90;
     }
 

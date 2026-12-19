@@ -39,7 +39,7 @@ public class Teleop extends LinearOpMode{
             double turn = gamepad1.right_stick_x;
             double heading;
 
-            driveSubsystem.drive(forward, strafe, turn);
+            //driveSubsystem.drive(forward, strafe, turn);
 
             /*if (gamepad1.right_bumper) {
                 if (shooter.getShooterFlag()==flse) {
@@ -60,15 +60,15 @@ public class Teleop extends LinearOpMode{
             shooter.setShooterFlag(gamepad1.b || gamepad1.right_trigger_pressed || gamepad1.x);
             intake.setIntakeFlag(gamepad1.left_trigger_pressed || shooter.getShooterFlag());
             intake.setReverse(gamepad1.x);
-            intake.setUnjam(gamepad1.y || sensor.getIsFull());
+            intake.setUnjam(gamepad1.y); //|| sensor.getIsFull()
             /*if (sensor.getIsFilled()){
                 gamepad1.rumble(250);
             }*/
 
-            intake.updatePower();
+            //intake.updatePower();
             //intake.setFlintakePos(gamepad1.right_bumper, gamepad1.left_bumper);
-            shooter.updatePower(Timer.getdTime());
-            transfer.updatePower(gamepad1.right_trigger_pressed || gamepad1.left_trigger_pressed, gamepad1.x);
+            //shooter.updatePower(Timer.getdTime());
+            //transfer.updatePower(gamepad1.right_trigger_pressed || gamepad1.left_trigger_pressed, gamepad1.x);
 
 
 
@@ -92,6 +92,7 @@ public class Teleop extends LinearOpMode{
             telemetry.addData("error", error);
             telemetry.addData("p",error*Constants.ShooterConstants.KP);
             telemetry.addData("lastError", lastError);
+
             telemetry.addData("dTime", Timer.getdTime());
             telemetry.addData("d", (error-lastError)/Timer.getdTime()*Constants.ShooterConstants.KD);
             for (int i=1; i<=3; i++){
