@@ -39,7 +39,7 @@ public class Teleop extends LinearOpMode{
             double turn = gamepad1.right_stick_x;
             double heading;
 
-            //driveSubsystem.drive(forward, strafe, turn);
+            driveSubsystem.drive(forward, strafe, turn);
 
             /*if (gamepad1.right_bumper) {
                 if (shooter.getShooterFlag()==flse) {
@@ -65,10 +65,10 @@ public class Teleop extends LinearOpMode{
                 gamepad1.rumble(250);
             }*/
 
-            //intake.updatePower();
+            intake.updatePower();
             //intake.setFlintakePos(gamepad1.right_bumper, gamepad1.left_bumper);
-            //shooter.updatePower(Timer.getdTime());
-            //transfer.updatePower(gamepad1.right_trigger_pressed || gamepad1.left_trigger_pressed, gamepad1.x);
+            shooter.updatePower(Timer.getdTime());
+            transfer.updatePower(gamepad1.right_trigger_pressed || gamepad1.left_trigger_pressed, gamepad1.x);
 
 
 
@@ -76,6 +76,8 @@ public class Teleop extends LinearOpMode{
             double error=1500-shooter.getShooterVelocity2();
             telemetry.addData("servoPos", turret.turDir2servPos(turret.calcTargetHeading(turret.calcTargetX(), turret.calcTargetY())));
             telemetry.addData("theoretical tangle", turret.calcTargetHeading(turret.calcTargetX(), turret.calcTargetY()));
+            telemetry.addData("stuff thats together", turret.getgud(turret.calcTargetX(), turret.calcTargetY()));
+            telemetry.addData("ytarg", turret.getwhy());
             telemetry.addData("tangle", turret.getTurretAngle());
             telemetry.addData("xpos", odometry.getxPos());
             telemetry.addData("ypos", odometry.getyPos());
