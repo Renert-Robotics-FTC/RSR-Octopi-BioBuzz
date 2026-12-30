@@ -11,6 +11,7 @@ public class Turret {
     private Servo turret2;
     private Odometry odometry;
     private static double hivex= Constants.TurretConstants.HIVELX;
+    private double vel;
 
     public Turret(HardwareMap hardwareMap, Odometry odometry) {
         this.odometry=odometry;
@@ -53,7 +54,7 @@ public class Turret {
     public double calcTargetHeading(double hivex, double hivey){
         double dx=hivex-odometry.getxPos();
         double dy=hivey-odometry.getyPos();
-        double tpos= -Math.toDegrees(Math.atan2(dy, dx)+odometry.getHeadingRad())/*+Constants.TurretConstants.DEGOFFSET*/ +Constants.TurretConstants.TARGHEADOFFSET;
+        double tpos= Math.toDegrees(-Math.atan2(dy, dx));//-odometry.getHeadingRad())/*+Constants.TurretConstants.DEGOFFSET*/ +Constants.TurretConstants.TARGHEADOFFSET;
         return tpos;
     }
 
@@ -62,7 +63,8 @@ public class Turret {
     }
 
     public void updateTurret(){
-        double vel=turDir2servPos(calcTargetHeading(calcTargetX(), calcTargetY()));
+        //vel=turDir2servPos(calcTargetHeading(calcTargetX(), calcTargetY()));
+        vel=0;
         turret1.setPosition(vel);
         turret2.setPosition(vel);
         /*switch (axyb){
@@ -73,9 +75,7 @@ public class Turret {
         //turret2.setPosition(0);
     }
 
-    public double getTurretAngle(){
-        return turret2.getPosition();
-    }
+    public double getTurretAngle(){return turret2.getPosition();}
     public String getgud(double hivex, double hivey){
         double dx=hivex-odometry.getxPos();
         double dy=hivey-odometry.getyPos();
@@ -83,10 +83,6 @@ public class Turret {
         int headingo=(int)Math.toDegrees(odometry.getHeadingRad());/*+Constants.TurretConstants.DEGOFFSET*/
         double ninety=Constants.TurretConstants.TARGHEADOFFSET;
         return angle+",  "+headingo+",  "+ninety;
-    }
-
-    public double getwhy(){
-        return calcTargetY();
     }
 
 

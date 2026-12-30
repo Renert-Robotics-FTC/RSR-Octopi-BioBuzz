@@ -24,9 +24,9 @@ public class Constants {
     }
 
     public static final class TurretConstants{
-        public static final double HIVERX =1967.65;
-        public static final double HIVELX=1319.95;
-        public static final double HIVEY=1696;
+        public static final double HIVERX =2101.62;//2101.62;
+        public static final double HIVELX=1288.44;//1288.44;
+        public static final double HIVEY=1271;
         public static final double SPEEDMULT=0.5;
         public static final int HALFROTLIM=180;
         public static final int FULLROTLIM=360;

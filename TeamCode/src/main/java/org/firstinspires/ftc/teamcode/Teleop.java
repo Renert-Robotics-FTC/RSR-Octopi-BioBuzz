@@ -77,7 +77,7 @@ public class Teleop extends LinearOpMode{
             telemetry.addData("servoPos", turret.turDir2servPos(turret.calcTargetHeading(turret.calcTargetX(), turret.calcTargetY())));
             telemetry.addData("theoretical tangle", turret.calcTargetHeading(turret.calcTargetX(), turret.calcTargetY()));
             telemetry.addData("stuff thats together", turret.getgud(turret.calcTargetX(), turret.calcTargetY()));
-            telemetry.addData("ytarg", turret.getwhy());
+            telemetry.addData("ytarg", turret.calcTargetY());
             telemetry.addData("tangle", turret.getTurretAngle());
             telemetry.addData("xpos", odometry.getxPos());
             telemetry.addData("ypos", odometry.getyPos());
