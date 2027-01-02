@@ -41,26 +41,26 @@ public class Teleop extends LinearOpMode{
 
             driveSubsystem.drive(forward, strafe, turn);
 
-            if (gamepad1.right_bumper) {
-                if (shooter.getShooterFlag()==false) {
+            /*if (gamepad1.right_bumper) {
+                if (shooter.getShooterFlag()==flse) {
                     shooter.setShooterFlag(true);
                 }else{shooter.setShooterFlag(false);}
-            }
+            }*/
 
-            if (gamepad1.b) {
+            /*if (gamepad1.b) {
                 if (intake.getIntakeFlag()==true) {
                     intake.setIntakeFlag(false);
                 }else {
                     intake.setIntakeFlag(true);
                 }
-            }
+            }*/
 
             Timer.updateTimes();
             turret.updateTurret();
             shooter.setShooterFlag(gamepad1.b || gamepad1.right_trigger_pressed || gamepad1.x);
             intake.setIntakeFlag(gamepad1.left_trigger_pressed || shooter.getShooterFlag());
             intake.setReverse(gamepad1.x);
-            intake.setUnjam(gamepad1.y || sensor.getIsFull());
+            intake.setUnjam(gamepad1.y); //|| sensor.getIsFull()
             /*if (sensor.getIsFilled()){
                 gamepad1.rumble(250);
             }*/
@@ -76,6 +76,8 @@ public class Teleop extends LinearOpMode{
             double error=1500-shooter.getShooterVelocity2();
             telemetry.addData("servoPos", turret.turDir2servPos(turret.calcTargetHeading(turret.calcTargetX(), turret.calcTargetY())));
             telemetry.addData("theoretical tangle", turret.calcTargetHeading(turret.calcTargetX(), turret.calcTargetY()));
+            telemetry.addData("stuff thats together", turret.getgud(turret.calcTargetX(), turret.calcTargetY()));
+            telemetry.addData("ytarg", turret.calcTargetY());
             telemetry.addData("tangle", turret.getTurretAngle());
             telemetry.addData("xpos", odometry.getxPos());
             telemetry.addData("ypos", odometry.getyPos());
@@ -92,6 +94,7 @@ public class Teleop extends LinearOpMode{
             telemetry.addData("error", error);
             telemetry.addData("p",error*Constants.ShooterConstants.KP);
             telemetry.addData("lastError", lastError);
+
             telemetry.addData("dTime", Timer.getdTime());
             telemetry.addData("d", (error-lastError)/Timer.getdTime()*Constants.ShooterConstants.KD);
             for (int i=1; i<=3; i++){

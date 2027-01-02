@@ -26,33 +26,33 @@ public class Constants {
 
     public static FollowerConstants followerConstants = new FollowerConstants()
             .mass(7)
-            .forwardZeroPowerAcceleration(-150.46889)
-            .lateralZeroPowerAcceleration(-84.125)
+            .forwardZeroPowerAcceleration(-32.632)
+            .lateralZeroPowerAcceleration(-70.747)
 
             // ----------- TUNED TRANSLATIONAL PIDF -----------
             .translationalPIDFCoefficients(new PIDFCoefficients(
-                    0.05,   // P
+                    0.03,   // P
                     0,
                     0.00,   // D
-                    0.02    // F
+                    0.00    // F
             ))
             .translationalPIDFSwitch(3.5)
             .secondaryTranslationalPIDFCoefficients(new PIDFCoefficients(
-                    0.01,
+                    0.00,
                     0,
                     0.00,
-                    0.002
+                    0.000
             ))
 
             // ----------- TUNED HEADING PIDF -----------
             .headingPIDFCoefficients(new PIDFCoefficients(
-                    0.3,
+                    2,
                     0,
-                    0.00,
+                    0.03,
                     0.05
             ))
             .secondaryHeadingPIDFCoefficients(new PIDFCoefficients(
-                    1.0,
+                    0.0,
                     0,
                     0.00,
                     0.002
@@ -60,10 +60,10 @@ public class Constants {
 
             // ----------- TUNED DRIVE PIDF -----------
             .drivePIDFCoefficients(new FilteredPIDFCoefficients(
-                    0.05,   // P
+                    0.08,   // P
                     0,
-                    0,      // D
-                    0.6,    // F
+                    0.02,      // D
+                    0.4,    // F
                     0.01
             ))
             .secondaryDrivePIDFCoefficients(new FilteredPIDFCoefficients(
@@ -74,7 +74,7 @@ public class Constants {
                     0.02
             ))
             .drivePIDFSwitch(20)
-            .centripetalScaling(0.0005);
+            .centripetalScaling(0.0007);
 
     /* ------------------ DRIVE CONSTANTS ------------------ */
 
@@ -85,11 +85,11 @@ public class Constants {
             .rightRearMotorName("BR")
             // This is Nicholas's configuration. its horrible.
             .leftFrontMotorDirection(DcMotorSimple.Direction.REVERSE)
-            .leftRearMotorDirection(DcMotorSimple.Direction.FORWARD)
-            .rightFrontMotorDirection(DcMotorSimple.Direction.REVERSE)
+            .leftRearMotorDirection(DcMotorSimple.Direction.REVERSE)
+            .rightFrontMotorDirection(DcMotorSimple.Direction.FORWARD)
             .rightRearMotorDirection(DcMotorSimple.Direction.FORWARD)
-            .xVelocity(52.71)
-            .yVelocity(78.38);
+            .xVelocity(57.69)
+            .yVelocity(75.39);
 
     /* ------------------ LOCALIZER CONSTANTS ------------------ */
 
